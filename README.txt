@@ -46,3 +46,23 @@ Pemasangan: unggah seluruh isi ZIP ini untuk menggantikan file aplikasi di Verce
 
 
 V7: Template PDF diganti menggunakan file resmi DSP-F-HR-011 - Form Meninggalkan Pekerjaan.pdf (Letter 612x792 pt). Koordinat pengisian PDF disesuaikan dengan template baru.
+
+
+VERSI 12 - SIGNATURE STUDIO
+- Tiga metode tanda tangan: gambar langsung, ambil dari kamera, dan unggah gambar dari perangkat.
+- Foto tanda tangan diproses lokal di browser: latar belakang putih/terang dibuat transparan, area tanda tangan dipotong otomatis, dan pratinjau ditampilkan sebelum PDF dibuat.
+- Gambar tanda tangan tidak dikirim ke layanan penghapus background eksternal.
+- Tanda tangan transparan dimasukkan ke area tanda tangan pemohon pada PDF.
+- Nama singkat pemohon dan tanggal DD/MM/YYYY digeser lebih ke kanan agar tidak menimpa label.
+
+PEMASANGAN V12
+1. Ekstrak ZIP V12.
+2. Upload seluruh isi folder ke project Vercel, menggantikan file aplikasi sebelumnya.
+3. Jangan mengganti config.js: endpoint Apps Script dan token yang sudah ada dipertahankan.
+4. Code.gs dan deployment Apps Script tidak perlu diubah.
+5. Buka ulang aplikasi / refresh. Pastikan kamera diizinkan jika memakai fitur kamera.
+
+CATATAN KAMERA & FOTO
+- Akses kamera membutuhkan HTTPS (Vercel sudah menggunakan HTTPS) dan izin kamera dari browser.
+- Untuk hasil terbaik, tulis tanda tangan dengan tinta hitam/biru tua di kertas putih, ambil foto dengan cahaya merata, tanpa bayangan kuat.
+- Penghapusan background otomatis menganggap latar belakang putih/terang. Periksa pratinjau sebelum mengajukan; hasil foto dengan latar gelap/bercorak mungkin perlu diulang.
