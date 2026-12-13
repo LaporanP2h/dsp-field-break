@@ -43,3 +43,6 @@ VERSI 6 - PERBAIKAN TATA LETAK PDF
 - Cache service worker diperbarui agar browser mengambil file versi baru.
 
 Pemasangan: unggah seluruh isi ZIP ini untuk menggantikan file aplikasi di Vercel. Code.gs dan deployment Apps Script tidak perlu diubah untuk perbaikan tata letak PDF ini.
+
+
+V7: Template PDF diganti menggunakan file resmi DSP-F-HR-011 - Form Meninggalkan Pekerjaan.pdf (Letter 612x792 pt). Koordinat pengisian PDF disesuaikan dengan template baru.
