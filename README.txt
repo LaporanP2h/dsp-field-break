@@ -33,3 +33,13 @@ ALUR TANGGAL
 
 CATATAN
 Aplikasi mengirim data melalui fetch no-cors, sehingga browser tidak dapat membaca konfirmasi Apps Script. Setelah pengujian pertama, periksa baris baru pada sheet departemen yang dipilih sebelum digunakan operasional.
+
+
+VERSI 6 - PERBAIKAN TATA LETAK PDF
+- Ukuran teks PDF diperbesar agar lebih mudah dibaca.
+- Setiap isian dibatasi pada lebar kolomnya agar tidak menimpa garis/kolom berikutnya.
+- Teks panjang otomatis menyesuaikan ukuran secara proporsional dan tetap satu baris.
+- Tanggal rencana dan tanggal kembali tetap berada pada baris masing-masing.
+- Cache service worker diperbarui agar browser mengambil file versi baru.
+
+Pemasangan: unggah seluruh isi ZIP ini untuk menggantikan file aplikasi di Vercel. Code.gs dan deployment Apps Script tidak perlu diubah untuk perbaikan tata letak PDF ini.
