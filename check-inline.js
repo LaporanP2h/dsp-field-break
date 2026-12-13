@@ -51,9 +51,9 @@ async function makePDF(data){
  // Hanya area pemohon yang diisi; kotak persetujuan atasan/HR tetap kosong.
  if(hasSig&&signatureDataUrl){const png=await pdf.embedPng(signatureDataUrl);const maxW=123,maxH=42,scale=Math.min(maxW/png.width,maxH/png.height);const w=png.width*scale,h=png.height*scale;page.drawImage(png,{x:39+(maxW-w)/2,y:130+(maxH-h)/2,width:w,height:h,opacity:0.98})}
  // Kolom identitas di bawah tanda tangan: gunakan nama belakang/panggilan agar tidak bertumpuk.
- put(page,font,applicantShortName(data.nama),137,115,8.8,48);
+ put(page,font,applicantShortName(data.nama),112,115,8.5,60);
  // Tanggal tanda tangan memakai format angka DD/MM/YYYY.
- put(page,font,fmtDateNumeric(new Date().toISOString().slice(0,10)),137,97,8.8,52);
+ put(page,font,fmtDateNumeric(new Date().toISOString().slice(0,10)),112,97,8.5,60);
  const out=await pdf.save();return new Blob([out],{type:'application/pdf'});
 }
 async function postData(data){if(!window.FIELD_BREAK_CONFIG?.endpoint)return {configured:false};const payload={token:window.FIELD_BREAK_CONFIG.token,form:data};try{await fetch(window.FIELD_BREAK_CONFIG.endpoint,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});return {configured:true,confirmed:false}}catch(e){return {configured:true,confirmed:false,error:e.message}}}
