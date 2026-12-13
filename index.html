@@ -23,6 +23,8 @@ function updateReturn(){if(!val('selesai')){$('kembali').value='';return}const d
 const canvas=$('signature'),ctx=canvas.getContext('2d');let drawing=false,hasSig=false;function fitCanvas(){const r=canvas.getBoundingClientRect(),dpr=window.devicePixelRatio||1;canvas.width=r.width*dpr;canvas.height=r.height*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.lineWidth=2.2;ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='#132a24'}fitCanvas();window.addEventListener('resize',fitCanvas);function point(e){const r=canvas.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]}canvas.addEventListener('pointerdown',e=>{drawing=true;hasSig=true;canvas.setPointerCapture(e.pointerId);const [x,y]=point(e);ctx.beginPath();ctx.moveTo(x,y)});canvas.addEventListener('pointermove',e=>{if(!drawing)return;const [x,y]=point(e);ctx.lineTo(x,y);ctx.stroke()});['pointerup','pointercancel'].forEach(n=>canvas.addEventListener(n,()=>drawing=false));$('clearSig').onclick=()=>{ctx.clearRect(0,0,canvas.width,canvas.height);hasSig=false};
 function getData(){const o={};ids.forEach(id=>o[id]=val(id));o.alasan=document.querySelector('input[name="alasan"]:checked')?.value||'';o.timestamp=new Date().toISOString();return o}
 function fmtDate(s){if(!s)return '';const d=new Date(s+'T12:00:00');return d.toLocaleDateString('id-ID',{day:'2-digit',month:'long',year:'numeric'})}
+function fmtDateNumeric(s){if(!s)return '';const d=new Date(s+'T12:00:00');const dd=String(d.getDate()).padStart(2,'0');const mm=String(d.getMonth()+1).padStart(2,'0');return `${dd}/${mm}/${d.getFullYear()}`}
+function applicantShortName(fullName){const parts=String(fullName||'').trim().split(/\s+/).filter(Boolean);return parts.length?parts[parts.length-1]:''}
 // Teks PDF dijaga tetap satu baris dan otomatis diperkecil hanya bila melewati ruang isian.
 function put(page,font,text,x,y,size=9,maxWidth=285){if(text===undefined||text===null||String(text).trim()==='')return;let t=String(text).replace(/[\r\n]+/g,' ').replace(/\s+/g,' ').trim();let fs=size;while(fs>7.6&&font.widthOfTextAtSize(t,fs)>maxWidth)fs-=0.2;if(font.widthOfTextAtSize(t,fs)>maxWidth){while(t.length>3&&font.widthOfTextAtSize(t+'…',fs)>maxWidth)t=t.slice(0,-1);t+='…'}page.drawText(t,{x,y,size:fs,font});}
 async function makePDF(data){
@@ -48,8 +50,10 @@ async function makePDF(data){
  field(data.penjelasan,314,9.0); field(data.pengganti,297,9.3); field(data.keterangan,280,9.3);
  // Hanya area pemohon yang diisi; kotak persetujuan atasan/HR tetap kosong.
  if(hasSig){const png=await pdf.embedPng(canvas.toDataURL('image/png'));page.drawImage(png,{x:39,y:130,width:123,height:34,opacity:0.95})}
- put(page,font,data.nama,69,115,8.8,95);
- put(page,font,fmtDate(new Date().toISOString().slice(0,10)),69,97,8.8,95);
+ // Kolom identitas di bawah tanda tangan: gunakan nama belakang/panggilan agar tidak bertumpuk.
+ put(page,font,applicantShortName(data.nama),96,115,8.8,62);
+ // Tanggal tanda tangan memakai format angka DD/MM/YYYY.
+ put(page,font,fmtDateNumeric(new Date().toISOString().slice(0,10)),96,97,8.8,62);
  const out=await pdf.save();return new Blob([out],{type:'application/pdf'});
 }
 async function postData(data){if(!window.FIELD_BREAK_CONFIG?.endpoint)return {configured:false};const payload={token:window.FIELD_BREAK_CONFIG.token,form:data};try{await fetch(window.FIELD_BREAK_CONFIG.endpoint,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});return {configured:true,confirmed:false}}catch(e){return {configured:true,confirmed:false,error:e.message}}}
