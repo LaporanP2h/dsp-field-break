@@ -1,4 +1,4 @@
-DSP FIELD BREAK - PAKET AWAL
+DSP FORM FIELD BREAK - V3 BLUE BRAND
 
 ISI PAKET
 - index.html: aplikasi web mobile-first
@@ -38,3 +38,10 @@ BATASAN PROTOTIPE
 - PDF otomatis dibuat lokal dari template. Tombol WhatsApp membuka menu berbagi perangkat; pengguna tetap memilih kontak/grup dan menekan Kirim.
 - Posisi overlay teks dan tanda tangan PDF perlu diuji cetak pada perangkat pengguna sebelum dipakai sebagai dokumen terkendali. Template asli tidak diubah.
 - Token di frontend cocok untuk prototipe internal, bukan keamanan tingkat produksi. Batasi akses aplikasi dan pertimbangkan autentikasi tambahan sebelum operasional luas.
+
+
+IDENTITAS DAN TAMPILAN V3
+- Nama aplikasi dan judul layar: DSP FORM FIELD BREAK.
+- Header hanya menampilkan satu logo perusahaan (DSP_LOGO.png), tidak ada emblem kedua.
+- Tema siang menggunakan biru muda terang; tema malam menggunakan biru navy. Tombol pergantian tema tetap tersedia.
+- Setelah memperbarui hosting, refresh cache. Untuk ikon Home Screen iPhone, hapus shortcut lama lalu tambahkan ulang dari Safari.

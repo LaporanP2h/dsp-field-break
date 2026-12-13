@@ -1,10 +1,10 @@
 {
-  "name": "DSP Field Break - PT Dua Samudera Perkasa",
-  "short_name": "DSP Field Break",
+  "name": "DSP FORM FIELD BREAK - PT Dua Samudera Perkasa",
+  "short_name": "DSP FORM FIELD BREAK",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#f3f6f5",
-  "theme_color": "#075b48",
+  "background_color": "#eaf6ff",
+  "theme_color": "#168bd2",
   "icons": [
     {
       "src": "icon-192.png",
